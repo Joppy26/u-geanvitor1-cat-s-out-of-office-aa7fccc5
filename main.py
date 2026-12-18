@@ -10,7 +10,15 @@ ENTRY = (
 )
 
 
+def validate_entry(entry: str) -> None:
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("ENTRY must be a single line")
+    if not 1 <= len(entry) <= 200:
+        raise ValueError("ENTRY must be between 1 and 200 characters")
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
